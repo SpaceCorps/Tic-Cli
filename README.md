@@ -1,17 +1,21 @@
-# Tic CLI
+# TIC CLI: Swedish company data from your terminal
+
+[![TIC CLI: Swedish company data from your terminal](docs/og-image.png)](https://spacecorps.github.io/Tic-Cli/)
 
 [![Release](https://img.shields.io/github/v/release/SpaceCorps/Tic-Cli?color=blue&label=version)](https://github.com/SpaceCorps/Tic-Cli/releases/latest)
 [![CI](https://github.com/SpaceCorps/Tic-Cli/actions/workflows/ci.yml/badge.svg)](https://github.com/SpaceCorps/Tic-Cli/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-online-success)](https://spacecorps.github.io/Tic-Cli/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-A blazing fast, native command-line tool and agent interface for the [TIC](https://tic.io) search and business intelligence datasets API (company, person, vehicle, and bankruptcy lookup). Built in Rust for developers and autonomous AI workflows.
+**TIC CLI** is a command-line client for the [TIC](https://tic.io) business data API. Look up Swedish companies, owners and board members, people, vehicles and bankruptcies from a shell, a script or an AI agent. It is one native Rust binary with YAML or JSON output; you need a TIC API key.
+
+[Install](#installation) · [Quickstart](#quickstart) · [Commands](#command-reference) · [Documentation](https://spacecorps.github.io/Tic-Cli/) · [AI agent guide](https://spacecorps.github.io/Tic-Cli/llms.txt)
 
 ---
 
 ## Highlights
 
-- ⚡ **Sub-3ms Startup**: Compiled as a native static binary with zero runtime dependencies. Cold starts in ~1–3 ms (replacing .NET global tool startup latency).
+- ⚡ **Single Native Binary**: Written in Rust, with no .NET, Node.js or Python runtime to install.
 - 🔐 **OS Keystore Integration**: `tic login` prompts for your token securely and saves it to native OS vaults (macOS Keychain, Linux Secret Service / libsecret, Windows DPAPI).
 - 🏢 **Comprehensive Intelligence Surface**: Complete commands across Swedish companies (search, get, beneficial owners, ownership graph, tree hierarchy, board parties, Kronofogden debtor summary, registered vehicles, property holdings), vehicle lookups, bankruptcy records, and person lookups.
 - 🤖 **AI Agent Native**: Machine-readable `--json` output, standardized error envelopes with stable numeric exit codes, and self-documenting agent guidance (`tic agent-readme`).
@@ -161,6 +165,19 @@ tic bankruptcy search "*" --filter-by "initiatedDate:>=1711929600" --sort-by "in
 | 5 | `rate_limited` | Rate limit (429) hit; back off |
 | 6 | `invalid_input` | Parameter or validation error |
 | 7 | `no_account` | No account specified and none found |
+
+---
+
+## More SpaceCorps tools
+
+| Tool | What it does |
+|:---|:---|
+| [open-accounting-sweden](https://github.com/SpaceCorps/open-accounting-sweden) | Self-hosted, agent-first bookkeeping for Swedish small companies. |
+| [Exa CLI](https://github.com/SpaceCorps/Exa-Cli) | Neural search and web retrieval with the Exa API. |
+| [LinkedIn CLI](https://github.com/SpaceCorps/Linkedin-Cli) | Fetch profiles and extract posts via Apify. |
+| [Firecrawl CLI](https://github.com/SpaceCorps/Firecrawl-Cli) | Scrape, crawl and search the web through Firecrawl. |
+
+See [all SpaceCorps repositories](https://github.com/SpaceCorps). Built by [SpaceCorps](https://spacecorps.tech), the team behind the [Space3d](https://github.com/SpaceCorps/Space3d) game engine and the space MMO [SpaceCorps 2027](https://play.spacecorps.tech/).
 
 ---
 
